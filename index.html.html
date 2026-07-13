@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maqueta — Portal de Inducción RAC Asistencia</title>
+<style>
+  :root{
+    --bg:#ffffff; --bg-soft:#f5f5f5; --navy:#1a1f29; --navy-2:#22262e;
+    --yellow:#FFC800; --yellow-deep:#E6B400; --gray:#6b7280; --gray-light:#e3e3e3; --red:#d1291b;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--navy);}
+
+  .promo-bar{background:var(--yellow);color:var(--navy);text-align:center;font-size:12.5px;font-weight:800;padding:7px 10px;}
+  .navbar{background:var(--navy-2);color:#fff;padding:14px 30px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;}
+  .navbar .logo{display:flex;flex-direction:column;line-height:1;}
+  .navbar .logo b{color:var(--yellow);font-size:20px;letter-spacing:.5px;}
+  .navbar .logo span{color:#c7c7c7;font-size:9px;letter-spacing:2px;margin-top:2px;}
+  .navbar nav{display:flex;gap:22px;flex-wrap:wrap;}
+  .navbar nav a{color:#dcdcdc;text-decoration:none;font-size:13.5px;font-weight:600;padding-bottom:6px;border-bottom:2px solid transparent;}
+  .navbar nav a.active{color:#fff;border-color:var(--yellow);}
+  .navbar .user{display:flex;align-items:center;gap:8px;color:#cfcfcf;font-size:12.5px;}
+  .navbar .avatar{width:26px;height:26px;border-radius:50%;background:var(--yellow);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;}
+
+  .hero{background:var(--bg);padding:40px 40px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-bottom:1px solid var(--gray-light);}
+  .hero .txt{max-width:560px;}
+  .hero h1{margin:0 0 10px;font-size:28px;font-weight:900;color:var(--navy);}
+  .hero h1 span{color:var(--yellow-deep);}
+  .hero p{margin:0;color:var(--gray);font-size:14px;line-height:1.5;}
+  .hero .tag{display:inline-block;margin-top:14px;background:var(--yellow);color:var(--navy);font-size:11.5px;padding:6px 14px;border-radius:20px;font-weight:800;}
+  .mascot-holder{background:radial-gradient(circle, rgba(255,200,0,.22) 0%, rgba(255,200,0,0) 72%);padding:16px 20px;border-radius:26px;}
+  .mascot-scene{display:flex;flex-direction:row;align-items:flex-end;justify-content:center;gap:16px;flex-wrap:wrap;}
+  .car{display:block;}
+  .mascot{display:block;transform-box:fill-box;}
+  .mascot-idle{animation:mascotFloat 3s ease-in-out infinite;}
+  .mascot-idle .mascot-arm-right{animation:mascotWave 1.6s ease-in-out infinite;}
+  .mascot-eyes{transform-box:fill-box;transform-origin:50% 50%;animation:mascotBlink 4s ease-in-out infinite;}
+  .mascot-celebrate{animation:mascotJump .9s ease-in-out infinite;}
+  .mascot-idle-f{animation:mascotFloat 3.4s ease-in-out infinite .3s;}
+  .mascot-f-arm-right{animation:mascotSway 2.4s ease-in-out infinite;}
+  .mascot-f-eyes{transform-box:fill-box;transform-origin:50% 50%;animation:mascotBlink 4.6s ease-in-out infinite .6s;}
+  .headlight{transform-box:fill-box;transform-origin:center;animation:headlightGlow 1.6s ease-in-out infinite;}
+  .taillight{transform-box:fill-box;transform-origin:center;animation:tailBlink 1.6s ease-in-out infinite .8s;}
+  @keyframes mascotFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+  @keyframes mascotWave{0%,100%{transform:rotate(0deg);}50%{transform:rotate(-25deg);}}
+  @keyframes mascotSway{0%,100%{transform:rotate(0deg);}50%{transform:rotate(10deg);}}
+  @keyframes mascotBlink{0%,88%,100%{transform:scaleY(1);}94%{transform:scaleY(.12);}}
+  @keyframes mascotJump{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-14px) rotate(-3deg);}}
+  @keyframes headlightGlow{0%,100%{fill:#e8e2c8;}50%{fill:#fff6c9;filter:drop-shadow(0 0 7px #ffe98a);}}
+  @keyframes tailBlink{0%,100%{fill:#7a1810;}50%{fill:#ff4433;filter:drop-shadow(0 0 6px #ff4433);}}
+
+  .section{background:var(--bg-soft);padding:40px 20px 60px;}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 22px;}
+  .section-head h2{margin:0 0 8px;font-size:24px;font-weight:900;color:var(--navy);}
+  .section-head h2 span{color:var(--yellow-deep);}
+  .section-head p{margin:0;color:var(--gray);font-size:13.5px;}
+
+  .progress-card{max-width:420px;margin:0 auto 34px;background:#fff;border:1px solid var(--gray-light);border-radius:14px;padding:16px 20px;box-shadow:0 2px 10px rgba(0,0,0,.05);}
+  .progress-top{display:flex;justify-content:space-between;font-size:12px;color:var(--gray);margin-bottom:8px;font-weight:600;}
+  .progress-top span.pct{color:var(--yellow-deep);font-weight:800;}
+  .progress-track{height:10px;background:var(--bg-soft);border-radius:10px;overflow:hidden;}
+  .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--yellow-deep),var(--yellow));border-radius:10px;transition:width .8s cubic-bezier(.4,0,.2,1);}
+
+  /* ---- Continuous stepper (estilo capacitación SENCE) ---- */
+  .stepper-wrapper{max-width:760px;margin:0 auto;}
+  .stepper{position:relative;padding-left:66px;}
+  .stepper::before{content:"";position:absolute;left:26px;top:6px;bottom:6px;width:2px;background:var(--gray-light);}
+  .step{position:relative;margin-bottom:14px;}
+  .step-num{position:absolute;left:-66px;top:0;width:48px;height:48px;border-radius:50%;background:#fff;border:2px solid var(--gray-light);display:flex;align-items:center;justify-content:center;z-index:2;}
+  .step-num.completed{border-color:var(--yellow);background:var(--yellow);}
+  .step-num.current{border-color:var(--yellow-deep);animation:pulseGlow 2.2s ease-in-out infinite;}
+  .step-num .mini-badge{position:absolute;top:-4px;right:-4px;width:18px;height:18px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;}
+
+  .step-header{
+    background:#fff;border:1px solid var(--gray-light);border-radius:14px;padding:14px 18px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,.03);transition:border-color .2s, box-shadow .2s;
+  }
+  .step-header:hover{box-shadow:0 6px 16px rgba(0,0,0,.07);}
+  .step.locked .step-header{cursor:not-allowed;opacity:.6;}
+  .step.current .step-header{border-color:rgba(230,180,0,.6);}
+  .step-header .titles h3{margin:0 0 2px;font-size:15px;color:var(--navy);}
+  .step-header .titles .area{font-size:11px;color:var(--gray);}
+  .step-tag{font-size:10px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;padding:4px 10px;border-radius:20px;white-space:nowrap;}
+  .step-tag.locked{background:#eee;color:#9aa0a6;}
+  .step-tag.available{background:rgba(255,200,0,.2);color:#8a6a00;}
+  .step-tag.completed{background:var(--yellow);color:var(--navy);}
+  .step-right{display:flex;align-items:center;gap:10px;}
+  .chevron{transition:transform .3s ease;color:var(--gray);}
+  .step-header.open .chevron{transform:rotate(180deg);}
+
+  .step-body{max-height:0;overflow:hidden;transition:max-height .45s ease;}
+  .step-body.open{max-height:2400px;}
+  .step-body-inner{background:#fff;border:1px solid var(--gray-light);border-top:none;border-radius:0 0 14px 14px;padding:20px 18px 22px;margin-top:-2px;}
+
+  .completed-banner{display:flex;align-items:center;gap:8px;background:rgba(255,200,0,.15);color:#8a6a00;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:8px;margin-bottom:14px;}
+  .step-body-inner ul{margin:0 0 16px;padding-left:18px;font-size:13.5px;color:#3c3c3c;line-height:1.6;}
+
+  /* ---- Interactive video player ---- */
+  .video-player{margin-bottom:16px;}
+  .video-canvas{
+    position:relative;background:linear-gradient(135deg,#1a1f29,#2c3340);border-radius:12px;height:170px;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .video-playbtn{width:56px;height:56px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;cursor:pointer;animation:pulseGlow 2s infinite;}
+  .video-canvas.playing .video-playbtn{display:none;}
+  .video-caption{position:absolute;bottom:8px;left:12px;font-size:10.5px;color:#c7cbd1;}
+  .video-pausebtn{position:absolute;bottom:8px;right:10px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.15);display:none;align-items:center;justify-content:center;cursor:pointer;}
+  .video-canvas.playing .video-pausebtn{display:flex;}
+  .checkpoint-overlay{
+    position:absolute;inset:0;background:rgba(10,12,16,.92);display:none;flex-direction:column;align-items:center;justify-content:center;
+    padding:16px;text-align:center;
+  }
+  .checkpoint-overlay .cp-icon{font-size:11px;color:var(--yellow);font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+  .checkpoint-overlay p{color:#fff;font-size:13.5px;font-weight:600;margin:0 0 12px;max-width:420px;}
+  .cp-options{display:flex;flex-direction:column;gap:7px;width:100%;max-width:340px;}
+  .cp-opt{background:#2c3340;color:#fff;border:1px solid #3d4553;border-radius:8px;padding:8px 12px;font-size:12.5px;cursor:pointer;text-align:left;}
+  .cp-opt:hover{border-color:var(--yellow);}
+  .cp-feedback{margin-top:10px;font-size:12.5px;font-weight:700;}
+  .cp-feedback.ok{color:var(--yellow);}
+  .cp-feedback.bad{color:#ff7a6e;}
+
+  .video-timeline{position:relative;height:8px;background:var(--bg-soft);border-radius:8px;margin-top:10px;}
+  .video-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--yellow-deep),var(--yellow));border-radius:8px;transition:width .15s linear;}
+  .video-marker{position:absolute;top:-3px;width:3px;height:14px;background:var(--navy);border-radius:2px;}
+  .video-meta{display:flex;justify-content:space-between;font-size:10.5px;color:var(--gray);margin-top:6px;}
+
+  .btn{background:var(--yellow);color:var(--navy);border:none;padding:11px 22px;border-radius:10px;font-size:13.5px;font-weight:800;cursor:pointer;transition:transform .15s, background .2s;}
+  .btn:hover{background:var(--yellow-deep);transform:translateY(-1px);}
+  .btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(230,180,0,.4);}50%{box-shadow:0 0 0 8px rgba(230,180,0,0);}}
+  @keyframes shake{10%,90%{transform:translateX(-1px);}20%,80%{transform:translateX(2px);}30%,50%,70%{transform:translateX(-4px);}40%,60%{transform:translateX(4px);}}
+  .shake{animation:shake .5s;}
+
+  #toast{
+    position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:#fff;border:1px solid var(--gray-light);border-left:4px solid var(--yellow);
+    color:var(--navy);padding:12px 20px;border-radius:10px;font-size:13.5px;font-weight:600;
+    display:flex;align-items:center;gap:10px;opacity:0;pointer-events:none;transition:all .35s ease;z-index:60;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+  }
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  /* ---- Quiz + certificate (módulo final) ---- */
+  .quiz-q{margin-bottom:16px;}
+  .quiz-q p{margin:0 0 8px;font-size:13.5px;font-weight:700;color:var(--navy);}
+  .quiz-opt{display:block;background:var(--bg-soft);border:1px solid var(--gray-light);border-radius:8px;padding:9px 12px;margin-bottom:6px;font-size:13px;cursor:pointer;color:#333;}
+  .quiz-opt:hover{border-color:var(--yellow-deep);}
+  .quiz-opt input{margin-right:8px;}
+  #quizResult{margin-top:10px;font-size:13.5px;font-weight:700;}
+  #quizResult.ok{color:var(--yellow-deep);}
+  #quizResult.bad{color:var(--red);}
+  .cert-wrap{position:relative;margin-top:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;}
+  .certificate{background:linear-gradient(135deg,#fffdf5,#fff3cc);color:#2a2118;border-radius:14px;padding:26px 22px;text-align:center;border:3px solid var(--yellow);position:relative;overflow:hidden;flex:1;min-width:240px;animation:fadeInUp .5s ease;}
+  .certificate .seal{font-size:34px;margin-bottom:6px;}
+  .certificate h3{margin:0 0 4px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#8a6a00;}
+  .certificate .name{font-size:22px;font-weight:900;margin:6px 0;color:#1a1a1a;}
+  .certificate .desc{font-size:12.5px;color:#5b4a37;margin-bottom:10px;}
+  .certificate .foot{display:flex;justify-content:space-between;font-size:10.5px;color:#8a7357;margin-top:14px;border-top:1px dashed #d8b98c;padding-top:10px;}
+  .confetti-piece{position:absolute;top:-10px;width:8px;height:14px;opacity:.95;animation:fall linear forwards;}
+  @keyframes fall{to{transform:translateY(360px) rotate(540deg);opacity:0;}}
+  .name-input-row{display:flex;gap:8px;margin-top:14px;}
+  .name-input-row input{flex:1;background:var(--bg-soft);border:1px solid var(--gray-light);border-radius:8px;color:var(--navy);padding:10px 12px;font-size:13px;}
+
+  .reset-bar{max-width:760px;margin:0 auto;padding:0 20px 10px;display:flex;justify-content:flex-end;}
+  .reset-bar button{background:#fff;border:1px solid var(--gray-light);color:var(--gray);padding:7px 14px;border-radius:8px;font-size:12px;cursor:pointer;}
+  .reset-bar button:hover{border-color:var(--yellow-deep);color:var(--yellow-deep);}
+  .footer-note{text-align:center;color:var(--gray);font-size:11.5px;padding:0 20px 40px;background:var(--bg-soft);}
+</style>
+</head>
+<body>
+
+  <div class="promo-bar">Maqueta interactiva — Portal de Inducción RAC Asistencia (vista previa de concepto)</div>
+  <div class="navbar">
+    <div class="logo"><b>RAC</b><span>ASISTENCIA</span></div>
+    <nav><a href="#" class="active">Inicio</a><a href="#">Módulos</a><a href="#">Certificados</a><a href="#">Ayuda</a></nav>
+    <div class="user"><div class="avatar">CM</div> Cristóbal Morales</div>
+  </div>
+
+  <div class="hero">
+    <div class="txt">
+      <h1>Bienvenido a tu <span>Inducción</span></h1>
+      <p>RAC Asistencia · Antonio Bellet 292, Providencia · 17 años de experiencia · +2.000.000 asistencias realizadas</p>
+      <span class="tag">Capacitación continua — avanza módulo a módulo</span>
+    </div>
+    <div class="mascot-holder mascot-scene">
+        <svg class="mascot mascot-idle-f" viewBox="0 0 200 280" width="100" height="140" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="266" rx="52" ry="8" fill="#000" opacity="0.12"/>
+          <rect x="72" y="205" width="24" height="30" rx="8" fill="#1a1a1a" stroke="#000" stroke-width="1.2"/><rect x="104" y="205" width="24" height="30" rx="8" fill="#1a1a1a" stroke="#000" stroke-width="1.2"/>
+          <rect x="63" y="232" width="38" height="18" rx="8" fill="#000"/><rect x="99" y="232" width="38" height="18" rx="8" fill="#000"/>
+          <rect x="52" y="140" width="96" height="64" rx="24" fill="#FFC800" stroke="#000" stroke-width="1.5"/>
+          <path d="M86 140 L100 160 L114 140 Z" fill="#1a1a1a"/>
+          <circle cx="100" cy="178" r="13" fill="#1a1a1a"/>
+          <text x="100" y="183" font-size="12" font-weight="800" fill="#FFC800" text-anchor="middle" font-family="Arial">R</text>
+          <g class="mascot-f-arm-left"><rect x="34" y="146" width="22" height="44" rx="11" fill="#FFC800" stroke="#000" stroke-width="1.2"/><circle cx="45" cy="194" r="14" fill="#F4C28C" stroke="#000" stroke-width="1.1"/></g>
+          <g class="mascot-f-arm-right" transform-origin="151 140">
+            <rect x="140" y="140" width="22" height="44" rx="11" fill="#FFC800" stroke="#000" stroke-width="1.2"/>
+            <circle cx="151" cy="130" r="14" fill="#F4C28C" stroke="#000" stroke-width="1.1"/>
+            <g transform="translate(151,108) rotate(8)">
+              <rect x="-13" y="-20" width="26" height="34" rx="3" fill="#fff" stroke="#000" stroke-width="1.3"/>
+              <rect x="-8" y="-24" width="16" height="6" rx="2" fill="#c9c9c9"/>
+              <path d="M-7 -10 h14 M-7 -3 h14 M-7 4 h9" stroke="#9aa0a6" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </g>
+          <circle cx="100" cy="85" r="54" fill="#F4C28C" stroke="#000" stroke-width="1.5"/>
+          <ellipse cx="80" cy="60" rx="16" ry="9" fill="#fff" opacity="0.18"/>
+          <path d="M44 90 Q38 30 100 24 Q162 30 156 90 Q156 60 100 55 Q44 60 44 90 Z" fill="#111"/>
+          <path d="M44 78 Q40 108 55 118 Q48 95 52 78 Z" fill="#111"/>
+          <path d="M156 78 Q160 108 145 118 Q152 95 148 78 Z" fill="#111"/>
+          <path d="M118 30 l10 -6 l0 6 l10 -6 l-4 8 l4 8 l-10 -6 l0 6 l-10 -6 Z" fill="#E2231A"/>
+          <g class="mascot-f-eyes">
+            <ellipse cx="82" cy="88" rx="8" ry="10.5" fill="#111"/><ellipse cx="118" cy="88" rx="8" ry="10.5" fill="#111"/>
+            <circle cx="85" cy="83" r="2" fill="#fff"/><circle cx="121" cy="83" r="2" fill="#fff"/>
+            <path d="M73 79 l-5 -4 M76 76 l-3 -5" stroke="#111" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M127 79 l5 -4 M124 76 l3 -5" stroke="#111" stroke-width="1.6" stroke-linecap="round"/>
+          </g>
+          <path d="M89 108 Q100 114 111 108" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="66" cy="96" r="7" fill="#E2231A" opacity="0.2"/><circle cx="134" cy="96" r="7" fill="#E2231A" opacity="0.2"/>
+        </svg>
+        <svg class="mascot mascot-idle" viewBox="0 0 200 280" width="120" height="168" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="266" rx="58" ry="9" fill="#000" opacity="0.12"/>
+          <rect x="70" y="205" width="26" height="32" rx="8" fill="#1a1a1a" stroke="#000" stroke-width="1.2"/><rect x="104" y="205" width="26" height="32" rx="8" fill="#1a1a1a" stroke="#000" stroke-width="1.2"/>
+          <rect x="60" y="234" width="42" height="20" rx="9" fill="#000"/><rect x="98" y="234" width="42" height="20" rx="9" fill="#000"/>
+          <rect x="48" y="140" width="104" height="68" rx="26" fill="#FFC800" stroke="#000" stroke-width="1.5"/>
+          <path d="M84 140 L100 162 L116 140 Z" fill="#1a1a1a"/>
+          <circle cx="100" cy="182" r="15" fill="#1a1a1a"/>
+          <text x="100" y="187" font-size="14" font-weight="800" fill="#FFC800" text-anchor="middle" font-family="Arial">R</text>
+          <g class="mascot-arm-left"><rect x="30" y="148" width="24" height="48" rx="12" fill="#FFC800" stroke="#000" stroke-width="1.3"/><circle cx="42" cy="200" r="15" fill="#F4C28C" stroke="#000" stroke-width="1.2"/></g>
+          <g class="mascot-arm-right" transform-origin="158 140">
+            <rect x="146" y="140" width="24" height="48" rx="12" fill="#FFC800" stroke="#000" stroke-width="1.3"/><circle cx="158" cy="134" r="15" fill="#F4C28C" stroke="#000" stroke-width="1.2"/>
+            <g transform="translate(158,118) rotate(-20)"><rect x="-6" y="-30" width="12" height="42" rx="4" fill="#9aa0a6" stroke="#000" stroke-width="1"/><circle cx="0" cy="-32" r="10" fill="none" stroke="#9aa0a6" stroke-width="6"/></g>
+          </g>
+          <circle cx="100" cy="85" r="58" fill="#F4C28C" stroke="#000" stroke-width="1.5"/>
+          <ellipse cx="78" cy="58" rx="18" ry="10" fill="#fff" opacity="0.18"/>
+          <path d="M40 72 Q40 18 100 18 Q160 18 160 72 L160 50 Q160 30 100 30 Q40 30 40 50 Z" fill="#111"/>
+          <g class="mascot-eyes"><ellipse cx="80" cy="90" rx="9" ry="12" fill="#111"/><ellipse cx="120" cy="90" rx="9" ry="12" fill="#111"/><circle cx="83" cy="85" r="2.3" fill="#fff"/><circle cx="123" cy="85" r="2.3" fill="#fff"/></g>
+          <path d="M88 113 Q100 120 112 113" stroke="#111" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+          <circle cx="62" cy="98" r="8" fill="#E2231A" opacity="0.18"/><circle cx="138" cy="98" r="8" fill="#E2231A" opacity="0.18"/>
+        </svg>
+      <svg class="car" viewBox="0 0 240 120" width="196" height="98" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="120" cy="106" rx="95" ry="8" fill="#000" opacity="0.12"/>
+        <path d="M20 78 Q20 50 55 48 L75 30 Q85 22 100 22 L150 22 Q168 22 178 34 L198 48 Q220 50 220 78 Q220 90 205 90 L35 90 Q20 90 20 78 Z" fill="#FFC800" stroke="#111" stroke-width="3"/>
+        <path d="M92 30 L100 48 L150 48 L165 34 Q160 30 150 30 Z" fill="#2c3340" stroke="#111" stroke-width="2"/>
+        <circle cx="70" cy="92" r="18" fill="#111" stroke="#000" stroke-width="2"/><circle cx="70" cy="92" r="7" fill="#9aa0a6"/>
+        <circle cx="178" cy="92" r="18" fill="#111" stroke="#000" stroke-width="2"/><circle cx="178" cy="92" r="7" fill="#9aa0a6"/>
+        <ellipse class="headlight" cx="212" cy="64" rx="8" ry="7" fill="#e8e2c8" stroke="#111" stroke-width="1.5"/>
+        <rect class="taillight" x="18" y="58" width="8" height="14" rx="3" fill="#7a1810" stroke="#111" stroke-width="1.2"/>
+        <circle cx="120" cy="70" r="11" fill="#111"/><text x="120" y="74" font-size="11" font-weight="800" fill="#FFC800" text-anchor="middle" font-family="Arial">R</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2>Tu ruta de <span>Inducción</span></h2>
+      <p>Haz clic en un módulo para expandirlo. Los videos incluyen preguntas en pausas clave — debes responder correctamente para continuar.</p>
+    </div>
+    <div class="progress-card">
+      <div class="progress-top"><span>Avance general</span><span class="pct" id="pctLabel">0%</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <div class="stepper-wrapper">
+      <div class="stepper" id="stepper"></div>
+    </div>
+  </div>
+
+  <div class="reset-bar" style="background:var(--bg-soft);"><button onclick="resetDemo()">↺ Reiniciar maqueta</button></div>
+  <div class="footer-note">Contenido de ejemplo basado en información pública de racasistencia.cl · Certificaciones ISO 9001:2015 (Bureau Veritas Chile) · Los "videos" son una simulación interactiva con preguntas de control — no reproducen un archivo de video real. Maqueta estática de un solo archivo, no representa el Power App final.</div>
+
+  <div id="toast"><span class="check"></span><span id="toastMsg"></span></div>
+
+<script>
+/* ---------- Line icons ---------- */
+const ICON_PATHS = [
+  `<rect x="14" y="8" width="20" height="34" rx="2"/><circle cx="27" cy="25" r="1.6" fill="CURRENT" stroke="none"/><path d="M6 25 h10 M12 20 l6 5 -6 5"/>`,
+  `<rect x="10" y="10" width="28" height="30" rx="2"/><path d="M17 18h4M27 18h4M17 26h4M27 26h4"/><rect x="21" y="32" width="6" height="8"/>`,
+  `<path d="M24 6 L40 12 V22 C40 32 33 39 24 42 C15 39 8 32 8 22 V12 Z"/><path d="M17 23 l5 5 10-11"/>`,
+  `<circle cx="16" cy="24" r="8"/><circle cx="16" cy="24" r="2.2" fill="CURRENT" stroke="none"/><path d="M24 24 H40 M33 24 V30 M38 24 V28"/>`,
+  `<path d="M10 26 V22 a14 14 0 0 1 28 0 v4"/><rect x="7" y="24" width="7" height="12" rx="3"/><rect x="34" y="24" width="7" height="12" rx="3"/><path d="M38 36 v2 a4 4 0 0 1 -4 4 h-4"/>`,
+  `<circle cx="18" cy="17" r="6"/><path d="M8 39 c0 -8 6 -12 10 -12 s10 4 10 12"/><circle cx="33" cy="19" r="5"/><path d="M27 39 c0 -6 3.5 -10 6 -11"/>`,
+  `<rect x="6" y="9" width="28" height="19" rx="2"/><path d="M14 34 h12 M20 28 v6"/><rect x="30" y="24" width="14" height="12" rx="2"/><path d="M33 24 v-4 a4 4 0 0 1 8 0 v4"/>`,
+  `<path d="M16 8 h16 v10 a8 8 0 0 1 -16 0 Z"/><path d="M16 10 h-6 a2 2 0 0 0 -2 2 c0 5 4 8 8 8 M32 10 h6 a2 2 0 0 1 2 2 c0 5 -4 8 -8 8"/><path d="M24 26 v6 M18 40 h12 M20 36 h8 l1 4 h-10 z"/>`
+];
+function moduleIcon(id, color, size){
+  const c = color || "#1a1f29";
+  return `<svg viewBox="0 0 48 48" width="${size||26}" height="${size||26}" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS[id].replaceAll('CURRENT', c)}</svg>`;
+}
+function smallIcon(kind, color){
+  if(kind==="lock") return `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="${color}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="9" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>`;
+  if(kind==="play") return `<svg viewBox="0 0 24 24" width="20" height="20" fill="${color}" stroke="none"><path d="M7 5 L19 12 L7 19 Z"/></svg>`;
+  if(kind==="pause") return `<svg viewBox="0 0 24 24" width="12" height="12" fill="${color}" stroke="none"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`;
+  if(kind==="check") return `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="${color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13 l5 5 L19 7"/></svg>`;
+  return "";
+}
+
+/* ---------- Data ---------- */
+const modules = [
+  { id:0, title:"Bienvenida", area:"Dirección General",
+    bullets:["Mensaje de bienvenida de Andrés de la Barra Gutiérrez, Director General.","Misión: entregar ayuda inmediata a socios y clientes ante contingencias de movilidad.","Visión: ser la organización líder de la región en asistencia y afinidad a la movilidad.","Valores: integridad, pasión por el cliente, sentido de urgencia, orden y puntualidad."],
+    checkpoint:{ q:"¿Cuál de estos es un valor de RAC?", opts:[["Integridad",true],["Impuntualidad",false],["Improvisar sobre la marcha",false]] }},
+  { id:1, title:"Nuestra Empresa", area:"Comercial y TIC",
+    bullets:["17 años en el mercado, líder en asistencia vehicular 24/7 en Chile.","Tres líneas de servicio: Automotriz, Hogar y Empresas.","+2.000.000 de asistencias realizadas, 840.000 usuarios en cartera.","Oficinas centrales: Antonio Bellet 292, Of. 101, Providencia."],
+    checkpoint:{ q:"¿Cuántas líneas de servicio ofrece RAC?", opts:[["2",false],["3",true],["5",false]] }},
+  { id:2, title:"Operaciones y Calidad", area:"Ramón Carrasco Loumagne — Dir. Operaciones y Calidad",
+    bullets:["Certificación ISO 9001:2015 en Asistencia en Ruta, Arriendo de Vehículos e Inspecciones de Riesgo (Bureau Veritas Chile).","Infraestructura propia: grúas plataforma, coches taller, móviles multipropósito y motos de reparación express.","Protocolo de atención con trazabilidad completa, de la solicitud a la llegada al lugar.","Principio rector: 'hacer el trabajo bien a la primera'."],
+    checkpoint:{ q:"¿Qué certificación de calidad tiene RAC?", opts:[["ISO 14001",false],["ISO 9001:2015",true],["ISO 22000",false]] }},
+  { id:3, title:"Inspecciones y Rent a Car", area:"Eduardo Pinochet Cancino — Ger. Inspecciones y Rent a Car",
+    bullets:["Flota de Rent a Car propia, antigüedad promedio 1,5 años.","Sucursales propias en Santiago, Concepción y Viña del Mar.","Conductores profesionales certificados para revisiones técnicas y traslados.","Procedimiento de inspección de riesgo vehicular certificado ISO 9001:2015."],
+    checkpoint:{ q:"¿En qué ciudades tiene sucursales de Rent a Car RAC?", opts:[["Solo Santiago",false],["Santiago, Concepción y Viña del Mar",true],["Iquique y Arica",false]] }},
+  { id:4, title:"Experiencia Operacional", area:"María Eugenia Orellana Vera — Ger. Experiencia Operacional",
+    bullets:["Estándares de atención: grabación del 100% de llamados por siniestro.","Seguimiento del caso hasta su resolución + encuesta de satisfacción post-servicio.","Asistencia telefónica de siniestros 24/7, los 365 días del año.","Foco en altos niveles de satisfacción del cliente en cada interacción."],
+    checkpoint:{ q:"¿Qué porcentaje de llamados por siniestro se graba?", opts:[["50%",false],["100%",true],["No se graban",false]] }},
+  { id:5, title:"Personas y Beneficios", area:"Cecilia Núñez Salinas — Subger. Administración y Personas",
+    bullets:["Políticas de RRHH, beneficios y bienestar del colaborador.","Contacto de referencia: Camila Farías R., Jefe de Personas.","Canal de consultas administrativas y de nómina.","Compromiso con el desarrollo integral de colaboradores y proveedores."],
+    checkpoint:{ q:"¿Quién es la Jefa de Personas de RAC?", opts:[["Camila Farías R.",true],["María Eugenia Orellana",false],["Cecilia Núñez",false]] }},
+  { id:6, title:"TIC y Seguridad", area:"Pablo Camus Orellana — Subger. TIC / Carlos Silva J. — Jefe TIC",
+    bullets:["Alta de cuentas, accesos a sistemas y correo corporativo.","Buenas prácticas de seguridad de la información y uso de equipos.","Mesa de ayuda TIC: canal de soporte técnico interno.","Soporte tecnológico especializado como pilar de la operación."],
+    checkpoint:{ q:"¿A quién contactas ante un problema técnico?", opts:[["Mesa de ayuda TIC",true],["Jefe de Personas",false],["Gerente Comercial",false]] }},
+  { id:7, title:"Evaluación Final", area:"Camila Farías R. — Jefe de Personas", quiz:true,
+    bullets:["Responde el quiz de cierre para validar lo aprendido en los módulos anteriores.","Puntaje mínimo de aprobación: 2 de 3 preguntas correctas.","Al aprobar, se genera tu certificado de inducción automáticamente."]}
+];
+
+let state = modules.map((m,i)=>({id:m.id, status: i===0 ? "available" : "locked"}));
+let openId = 0;
+let vstate = {}; // per-video runtime state
+
+function getStatus(id){ return state.find(s=>s.id===id).status; }
+function setStatus(id, s){ state.find(s2=>s2.id===id).status = s; }
+
+function render(){
+  const stepper = document.getElementById("stepper");
+  stepper.innerHTML = "";
+  modules.forEach((m,i)=>{
+    const st = getStatus(m.id);
+    const isOpen = openId===m.id && st!=="locked";
+    const step = document.createElement("div");
+    step.className = "step " + st;
+    step.style.animation = "fadeInUp .4s ease "+(i*0.04)+"s both";
+
+    const numColor = st==="locked" ? "#9aa0a6" : "#1a1f29";
+    const badge = st==="completed" ? `<div class="mini-badge">${smallIcon("check","#FFC800")}</div>` : "";
+    const tagText = st==="completed" ? "Completado" : st==="locked" ? "Bloqueado" : "En curso";
+
+    let bodyHtml = "";
+    if(isOpen){
+      if(st==="completed"){
+        bodyHtml = `<div class="completed-banner">${smallIcon("check","#8a6a00")} Módulo completado</div><ul>${m.bullets.map(b=>`<li>${b}</li>`).join("")}</ul>`;
+      } else if(m.quiz){
+        bodyHtml = quizBodyHtml();
+      } else {
+        bodyHtml = videoBodyHtml(m);
+      }
+    }
+
+    step.innerHTML = `
+      <div class="step-num ${st}">${moduleIcon(m.id, numColor)}${badge}</div>
+      <div class="step-header ${isOpen?'open':''}" onclick="toggleStep(${m.id})">
+        <div class="titles"><h3>${i+1}. ${m.title}</h3><div class="area">${m.area}</div></div>
+        <div class="step-right"><span class="step-tag ${st}">${tagText}</span><span class="chevron ${isOpen?'open':''}">▾</span></div>
+      </div>
+      <div class="step-body ${isOpen?'open':''}"><div class="step-body-inner">${bodyHtml}</div></div>
+    `;
+    stepper.appendChild(step);
+  });
+  updateProgress();
+  if(openId!==null){
+    const m = modules.find(x=>x.id===openId);
+    if(m && !m.quiz && getStatus(openId)==="available"){ initVideoState(openId); }
+  }
+}
+
+function updateProgress(){
+  const total = modules.length;
+  const done = state.filter(s=>s.status==="completed").length;
+  const pct = Math.round((done/total)*100);
+  document.getElementById("progressFill").style.width = pct+"%";
+  document.getElementById("pctLabel").textContent = pct+"%";
+}
+
+function toggleStep(id){
+  const st = getStatus(id);
+  if(st==="locked"){
+    const nums = document.querySelectorAll(".step-num");
+    nums[id].parentElement.querySelector('.step-header').classList.add("shake");
+    setTimeout(()=>{ const h=document.querySelectorAll('.step-header')[id]; if(h) h.classList.remove("shake"); },500);
+    showToast("Completa el módulo anterior para desbloquear este.", true);
+    return;
+  }
+  stopAnyVideo();
+  openId = (openId===id) ? null : id;
+  render();
+  if(openId===id){
+    setTimeout(()=>{
+      const headers = document.querySelectorAll(".step-header");
+      if(headers[id]) headers[id].scrollIntoView({behavior:"smooth", block:"center"});
+    },120);
+  }
+}
+
+function stopAnyVideo(){
+  Object.keys(vstate).forEach(k=>{ if(vstate[k].timer){ clearInterval(vstate[k].timer); vstate[k].timer=null; } });
+}
+
+/* ---------- Video with checkpoint ---------- */
+function initVideoState(id){
+  if(!vstate[id]) vstate[id] = { progress:0, playing:false, timer:null, cpDone:false, cpShown:false };
+}
+function videoBodyHtml(m){
+  return `
+    <div class="video-player">
+      <div class="video-canvas" id="vcanvas-${m.id}">
+        <div class="video-playbtn" id="vplay-${m.id}" onclick="startVideo(${m.id})">${smallIcon("play","#1a1f29")}</div>
+        <div class="video-pausebtn" onclick="pauseVideo(${m.id})">${smallIcon("pause","#fff")}</div>
+        <div class="video-caption">Video de inducción · Stream on SharePoint (simulado)</div>
+        <div class="checkpoint-overlay" id="vcp-${m.id}"></div>
+      </div>
+      <div class="video-timeline">
+        <div class="video-fill" id="vfill-${m.id}" style="width:0%"></div>
+        <div class="video-marker" style="left:50%"></div>
+      </div>
+      <div class="video-meta"><span id="vtime-${m.id}">0%</span><span>Punto de control al 50%</span></div>
+    </div>
+    <ul>${m.bullets.map(b=>`<li>${b}</li>`).join("")}</ul>
+  `;
+}
+
+function startVideo(id){
+  initVideoState(id);
+  const v = vstate[id];
+  if(v.timer) return;
+  document.getElementById("vcanvas-"+id).classList.add("playing");
+  v.playing = true;
+  v.timer = setInterval(()=>tickVideo(id), 90);
+}
+function pauseVideo(id){
+  const v = vstate[id]; if(!v) return;
+  clearInterval(v.timer); v.timer=null; v.playing=false;
+  const c = document.getElementById("vcanvas-"+id); if(c) c.classList.remove("playing");
+}
+function tickVideo(id){
+  const v = vstate[id]; if(!v) return;
+  v.progress = Math.min(100, v.progress + 2.2);
+  const fill = document.getElementById("vfill-"+id);
+  const time = document.getElementById("vtime-"+id);
+  if(fill) fill.style.width = v.progress+"%";
+  if(time) time.textContent = Math.round(v.progress)+"%";
+
+  if(v.progress>=50 && !v.cpShown){
+    v.cpShown = true;
+    clearInterval(v.timer); v.timer=null;
+    showCheckpoint(id);
+    return;
+  }
+  if(v.progress>=100){
+    clearInterval(v.timer); v.timer=null;
+    setTimeout(()=>completeModule(id), 400);
+  }
+}
+function showCheckpoint(id){
+  const m = modules.find(x=>x.id===id);
+  const cp = m.checkpoint;
+  const box = document.getElementById("vcp-"+id);
+  box.style.display = "flex";
+  box.innerHTML = `
+    <div class="cp-icon">Pausa · Punto de control</div>
+    <p>${cp.q}</p>
+    <div class="cp-options">${cp.opts.map((o,idx)=>`<button class="cp-opt" onclick="answerCheckpoint(${id},${idx})">${o[0]}</button>`).join("")}</div>
+    <div class="cp-feedback" id="cpfeedback-${id}"></div>
+  `;
+}
+function answerCheckpoint(id, idx){
+  const m = modules.find(x=>x.id===id);
+  const correct = m.checkpoint.opts[idx][1];
+  const fb = document.getElementById("cpfeedback-"+id);
+  if(correct){
+    fb.className = "cp-feedback ok";
+    fb.textContent = "¡Correcto! Reanudando video…";
+    vstate[id].cpDone = true;
+    setTimeout(()=>{
+      const box = document.getElementById("vcp-"+id);
+      if(box) box.style.display="none";
+      startVideo(id);
+    }, 800);
+  } else {
+    fb.className = "cp-feedback bad";
+    fb.textContent = "No es correcto, intenta de nuevo.";
+    const box = document.getElementById("vcp-"+id);
+    if(box) box.classList.add("shake");
+    setTimeout(()=>{ if(box) box.classList.remove("shake"); },400);
+  }
+}
+
+function completeModule(id){
+  setStatus(id, "completed");
+  delete vstate[id];
+  const next = modules.find(m=>m.id===id+1);
+  if(next && getStatus(next.id)==="locked"){ setStatus(next.id, "available"); }
+  openId = next ? next.id : id;
+  render();
+  showToast(next ? "Módulo completado. Siguiente módulo desbloqueado." : "Módulo completado.");
+  if(next){
+    setTimeout(()=>{
+      const headers = document.querySelectorAll(".step-header");
+      if(headers[next.id]) headers[next.id].scrollIntoView({behavior:"smooth", block:"center"});
+    },250);
+  }
+}
+
+/* ---------- Quiz final + certificado ---------- */
+function quizBodyHtml(){
+  return `
+    <div id="quizArea">
+      <div class="quiz-q"><p>1. ¿Bajo qué norma de calidad está certificado RAC Asistencia?</p>
+        <label class="quiz-opt"><input type="radio" name="q1" value="0">ISO 27001</label>
+        <label class="quiz-opt"><input type="radio" name="q1" value="1">ISO 9001:2015</label>
+        <label class="quiz-opt"><input type="radio" name="q1" value="0">ISO 45001</label></div>
+      <div class="quiz-q"><p>2. ¿Cuántos años de experiencia tiene RAC en el mercado?</p>
+        <label class="quiz-opt"><input type="radio" name="q2" value="0">5 años</label>
+        <label class="quiz-opt"><input type="radio" name="q2" value="0">10 años</label>
+        <label class="quiz-opt"><input type="radio" name="q2" value="1">17 años</label></div>
+      <div class="quiz-q"><p>3. ¿Dónde están las oficinas centrales de RAC?</p>
+        <label class="quiz-opt"><input type="radio" name="q3" value="1">Antonio Bellet 292, Providencia</label>
+        <label class="quiz-opt"><input type="radio" name="q3" value="0">Av. Apoquindo 5500, Las Condes</label>
+        <label class="quiz-opt"><input type="radio" name="q3" value="0">Alameda 1000, Santiago Centro</label></div>
+      <button class="btn" onclick="submitQuiz()">Enviar evaluación</button>
+      <div id="quizResult"></div>
+      <div id="certArea"></div>
+    </div>`;
+}
+function submitQuiz(){
+  const q1=document.querySelector('input[name="q1"]:checked');
+  const q2=document.querySelector('input[name="q2"]:checked');
+  const q3=document.querySelector('input[name="q3"]:checked');
+  let score=0; [q1,q2,q3].forEach(q=>{ if(q && q.value==="1") score++; });
+  const resultEl=document.getElementById("quizResult");
+  if(score>=2){
+    resultEl.className="ok"; resultEl.textContent=`Aprobado (${score}/3). Generando certificado...`;
+    setTimeout(showCertificateForm,400);
+  } else {
+    resultEl.className="bad"; resultEl.textContent=`No alcanzaste el mínimo de aprobación (${score}/3). Vuelve a intentarlo.`;
+  }
+}
+function showCertificateForm(){
+  document.getElementById("certArea").innerHTML = `
+    <div class="name-input-row"><input type="text" id="certName" placeholder="Escribe tu nombre completo" value="Nombre Colaborador">
+    <button class="btn" onclick="generateCertificate()">Generar certificado</button></div>
+    <div class="cert-wrap" id="certWrap"></div>`;
+}
+const celebrateMascotSVG = `
+<svg class="mascot mascot-celebrate" viewBox="0 0 200 280" width="112" height="157" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="100" cy="266" rx="52" ry="8" fill="#000" opacity="0.12"/>
+  <rect x="70" y="205" width="26" height="32" rx="8" fill="#1a1a1a" stroke="#000" stroke-width="1.2"/><rect x="104" y="205" width="26" height="32" rx="8" fill="#1a1a1a" stroke="#000" stroke-width="1.2"/>
+  <rect x="60" y="234" width="42" height="20" rx="9" fill="#000"/><rect x="98" y="234" width="42" height="20" rx="9" fill="#000"/>
+  <rect x="48" y="140" width="104" height="68" rx="26" fill="#FFC800" stroke="#000" stroke-width="1.5"/>
+  <path d="M84 140 L100 162 L116 140 Z" fill="#1a1a1a"/>
+  <circle cx="100" cy="182" r="15" fill="#1a1a1a"/>
+  <text x="100" y="187" font-size="14" font-weight="800" fill="#FFC800" text-anchor="middle" font-family="Arial">R</text>
+  <g><rect x="30" y="148" width="24" height="48" rx="12" fill="#FFC800" stroke="#000" stroke-width="1.3"/><circle cx="42" cy="200" r="15" fill="#F4C28C" stroke="#000" stroke-width="1.2"/></g>
+  <g transform="rotate(-80 158 140)"><rect x="146" y="140" width="24" height="48" rx="12" fill="#FFC800" stroke="#000" stroke-width="1.3"/><circle cx="158" cy="134" r="15" fill="#F4C28C" stroke="#000" stroke-width="1.2"/></g>
+  <g transform="translate(168,60)"><path d="M-15 -11 Q-15 11 0 11 Q15 11 15 -11 Z" fill="#FFC800" stroke="#111" stroke-width="2"/><rect x="-4" y="11" width="8" height="10" fill="#111"/><rect x="-11" y="21" width="22" height="8" rx="2" fill="#111"/></g>
+  <circle cx="100" cy="85" r="58" fill="#F4C28C" stroke="#000" stroke-width="1.5"/>
+  <ellipse cx="78" cy="58" rx="18" ry="10" fill="#fff" opacity="0.18"/>
+  <path d="M40 72 Q40 18 100 18 Q160 18 160 72 L160 50 Q160 30 100 30 Q40 30 40 50 Z" fill="#111"/>
+  <g><ellipse cx="80" cy="88" rx="9" ry="11" fill="#111"/><ellipse cx="120" cy="88" rx="9" ry="11" fill="#111"/><circle cx="83" cy="83" r="2.3" fill="#fff"/><circle cx="123" cy="83" r="2.3" fill="#fff"/></g>
+  <path d="M86 112 Q100 122 114 112" stroke="#111" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+  <circle cx="62" cy="98" r="8" fill="#E2231A" opacity="0.18"/><circle cx="138" cy="98" r="8" fill="#E2231A" opacity="0.18"/>
+</svg>`;
+function generateCertificate(){
+  const name=document.getElementById("certName").value || "Nombre Colaborador";
+  const certWrap=document.getElementById("certWrap");
+  const today=new Date().toLocaleDateString('es-CL',{year:'numeric',month:'long',day:'numeric'});
+  certWrap.innerHTML = `${celebrateMascotSVG}
+    <div class="certificate"><div class="seal">🏅</div><h3>Certificado de Inducción</h3>
+      <div class="name">${name}</div><div class="desc">Ha completado satisfactoriamente el Programa de Inducción de RAC Asistencia</div>
+      <div class="foot"><span>Emitido: ${today}</span><span>RAC Asistencia · Jefe de Personas</span></div></div>`;
+  spawnConfetti(certWrap);
+  completeModule(7);
+  showToast("Certificado generado y enviado por correo.");
+}
+function spawnConfetti(container){
+  const colors=["#FFC800","#E6B400","#1a1f29","#ffffff","#d1291b"];
+  for(let i=0;i<40;i++){
+    const p=document.createElement("div"); p.className="confetti-piece";
+    p.style.left=Math.random()*100+"%"; p.style.background=colors[Math.floor(Math.random()*colors.length)];
+    p.style.animationDuration=(1.2+Math.random()*1.2)+"s"; p.style.animationDelay=(Math.random()*0.3)+"s";
+    container.appendChild(p); setTimeout(()=>p.remove(),2600);
+  }
+}
+function showToast(msg,warn){
+  const toast=document.getElementById("toast");
+  document.getElementById("toastMsg").textContent=msg;
+  toast.querySelector(".check").innerHTML = warn ? smallIcon("lock","#d1291b") : smallIcon("check","#E6B400");
+  toast.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer=setTimeout(()=>toast.classList.remove("show"),2800);
+}
+function resetDemo(){
+  stopAnyVideo();
+  vstate = {};
+  state = modules.map((m,i)=>({id:m.id, status: i===0 ? "available" : "locked"}));
+  openId = 0;
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
